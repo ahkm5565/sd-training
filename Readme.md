@@ -1,37 +1,41 @@
-# :book: My Respository
+# :book: RTL to GDS Chip Design Training Log
+
+A day-by-day log of a 28-day RTL-to-GDS training I completed in January and February 2023, with lab results and notes for each day. The flow uses open-source tools and the SkyWater SKY130 PDK.
+
+**Covered:** Verilog RTL and simulation (iverilog, GTKWave) · logic synthesis (Yosys, Synopsys DC) · SDC constraints and timing analysis · DFT · VSDBabySoC modelling · OpenLANE floorplan, placement and CTS · Magic layout and ngspice cell characterisation · clock gating, timing ECO and crosstalk · RISC-V core RTL2GDS
 
 # Contents
 
-[Day 0 System/Tool Setup Check. GitHub ID creation](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-0-systemtool-setup-check-github-id-creation)<br>
-[Day 1 Introduction to Verilog RTL design and Synthesis](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-1-introduction-to-verilog-rtl-design-and-synthesis)<br>
+[Day 0 System/Tool Setup Check. GitHub ID creation](#book-day-0-systemtool-setup-check-github-id-creation)<br>
+[Day 1 Introduction to Verilog RTL design and Synthesis](#book-day-1-introduction-to-verilog-rtl-design-and-synthesis)<br>
 [Day 2 Timing libs(QTMs/ETMs), hierarchical vs flat synthesis and efficient flop coding styles
-](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-2--timing-libsqtmsetms-hierarchical-vs-flat-synthesis-and-efficient-flop-coding-styles)<br>
-[Day 3 Combinational and sequential optimizations](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-3---combinational-and-sequential-optimizations)<br>
-[Day 4 GLS, Synthesis-Simulation mismatch and Blocking/Non-blocking statements](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-4---gls-synthesis-simulation-mismatch-and-blockingnon-blocking-statements)<br>
-[Day 5 Design For Testability](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-5---design-for-testability)<br>
-[Day 6 Introduction to Logic Synthesis](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-6---introduction-to-logic-synthesis)<br>
-[Day 7 Basic SDC constraints](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-7-basic-sdc-constraints)<br>
-[Day 8 Advanced SDC Constraints](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-8---advanced-sdc-constraints)<br>
-[Day 9 Optimization in synthesis](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-9--optimization-in-synthesi)<br>
-[Day 10 Quality Checks - Quality of Results (QOR)](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-10--quality-checks---quality-of-results-qor)<br>
-[Day 11 Introduction to the VSDBabySoC](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-11--introduction-to-the-vsdbabysoc)<br>
-[Day 12 BabySoC Modelling](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-12---babysoc-modelling)<br>
-[Day 13 Post-synthesis simulation](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-13---post-synthesis-simulation)<br>
-[Day 14 Synopsys DC and timing analysis](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-14---synopsys-dc-and-timing-analysis)<br>
-[Day 15 Inception of open-source EDA, OpenLANE and Sky130 PDK](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-15---inception-of-open-source-eda-openlane-and-sky130-pdk)<br>
-[Day 16 Good floorplan vs bad floorplan and introduction to library cells](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-16---good-floorplan-vs-bad-floorplan-and-introduction-to-library-cells)<br>
-[Day 17 Design library cell using Magic Layout and ngspice characterization](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-17---design-library-cell-using-magic-layout-and-ngspice-characterization)<br>
-[Day 18 Pre-layout timing analysis and importance of good clock tree](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-18---pre-layout-timing-analysis-and-importance-of-good-clock-tree)<br>
-[Day 19 Final steps for RTL2GDS](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-19---final-steps-for-rtl2gds)<br>
-[Day 20 Floorplanning and power planning labs](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-20----floorplanning-and-power-planning-labs)<br>
-[Day 21 Placement and CTS labs](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-21---placement-and-cts-labs)<br>
-[Day 22 CTS Lab analysis](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-22---cts-lab-analysis)<br>
-[Day 23 Clock gating technique](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-23---clock-gating-technique)<br>
-[Day 24 Timing violations and ECO](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-24---timing-violations-and-eco)<br>
-[Day 25 RISC-v core RTL2GDS flow](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-25---risc-v-core-rtl2gds-flow)<br>
-[Day 26 Introduction to mixed-signal flow](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-26---introduction-to-mixed-signal-flow)<br>
-[Day 27 Crosstalk](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-27---crosstalk)<br>
-[Day 28 Introduction to SkyWater SKY130](https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-28----introduction-to-skywater-sky130)<br>
+](#book-day-2--timing-libsqtmsetms-hierarchical-vs-flat-synthesis-and-efficient-flop-coding-styles)<br>
+[Day 3 Combinational and sequential optimizations](#book-day-3---combinational-and-sequential-optimizations)<br>
+[Day 4 GLS, Synthesis-Simulation mismatch and Blocking/Non-blocking statements](#book-day-4---gls-synthesis-simulation-mismatch-and-blockingnon-blocking-statements)<br>
+[Day 5 Design For Testability](#book-day-5---design-for-testability)<br>
+[Day 6 Introduction to Logic Synthesis](#book-day-6---introduction-to-logic-synthesis)<br>
+[Day 7 Basic SDC constraints](#book-day-7-basic-sdc-constraints)<br>
+[Day 8 Advanced SDC Constraints](#book-day-8---advanced-sdc-constraints)<br>
+[Day 9 Optimization in synthesis](#book-day-9--optimization-in-synthesis)<br>
+[Day 10 Quality Checks - Quality of Results (QOR)](#book-day-10--quality-checks---quality-of-results-qor)<br>
+[Day 11 Introduction to the VSDBabySoC](#book-day-11--introduction-to-the-vsdbabysoc)<br>
+[Day 12 BabySoC Modelling](#book-day-12---babysoc-modelling)<br>
+[Day 13 Post-synthesis simulation](#book-day-13---post-synthesis-simulation)<br>
+[Day 14 Synopsys DC and timing analysis](#book-day-14---synopsys-dc-and-timing-analysis)<br>
+[Day 15 Inception of open-source EDA, OpenLANE and Sky130 PDK](#book-day-15---inception-of-open-source-eda-openlane-and-sky130-pdk)<br>
+[Day 16 Good floorplan vs bad floorplan and introduction to library cells](#book-day-16---good-floorplan-vs-bad-floorplan-and-introduction-to-library-cells)<br>
+[Day 17 Design library cell using Magic Layout and ngspice characterization](#book-day-17---design-library-cell-using-magic-layout-and-ngspice-characterization)<br>
+[Day 18 Pre-layout timing analysis and importance of good clock tree](#book-day-18---pre-layout-timing-analysis-and-importance-of-good-clock-tree)<br>
+[Day 19 Final steps for RTL2GDS](#book-day-19---final-steps-for-rtl2gds)<br>
+[Day 20 Floorplanning and power planning labs](#book-day-20----floorplanning-and-power-planning-labs)<br>
+[Day 21 Placement and CTS labs](#book-day-21---placement-and-cts-labs)<br>
+[Day 22 CTS Lab analysis](#book-day-22---cts-lab-analysis)<br>
+[Day 23 Clock gating technique](#book-day-23---clock-gating-technique)<br>
+[Day 24 Timing violations and ECO](#book-day-24---timing-violations-and-eco)<br>
+[Day 25 RISC-v core RTL2GDS flow](#book-day-25---risc-v-core-rtl2gds-flow)<br>
+[Day 26 Introduction to mixed-signal flow](#book-day-26---introduction-to-mixed-signal-flow)<br>
+[Day 27 Crosstalk](#book-day-27---crosstalk)<br>
+[Day 28 Introduction to SkyWater SKY130](#book-day-28---introduction-to-skywater-sky130)<br>
 
 ## :book: Day 0-System/Tool Setup Check. GitHub ID creation
 
@@ -1475,7 +1479,7 @@ Can also be printed in gvim
 </p>
 </details>
 
- ## :book: Day 7-Basic SDC constraints
+## :book: Day 7-Basic SDC constraints
 
 <details><summary> :mag_right: Theories </summary>
 <p>
@@ -2703,7 +2707,7 @@ There is mo path to OUT_Z yet
 </details>
 
 
-## :book: Day 9- Optimization in synthesi
+## :book: Day 9- Optimization in synthesis
 
 <details><summary> :mag_right: Theories </summary>
 <p>
@@ -4420,7 +4424,7 @@ A microcontroller board based on the ATmega32U4 and comes with 23 digital input/
 	
 For more infomation, can go through REPO day-0. Link as below:
 	
-https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#book-day-0-systemtool-setup-check-github-id-creation
+[Back to Day 0](#book-day-0-systemtool-setup-check-github-id-creation)
 
 
 </p>
@@ -5336,8 +5340,8 @@ It is preferable for the propagation delay to be positive rather than negative. 
 </p>
 </details>	
 
-[BACK TO DAY 16](https://github.com/azrulhakimwahab/sd-training/blob/main/Readme.md#book-day-16---good-floorplan-vs-bad-floorplan-and-introduction-to-library-cells)<br>
-[BACK TO TOP](https://github.com/azrulhakimwahab/sd-training/blob/main/Readme.md#book-my-respository)
+[BACK TO DAY 16](#book-day-16---good-floorplan-vs-bad-floorplan-and-introduction-to-library-cells)<br>
+[BACK TO TOP](#book-rtl-to-gds-chip-design-training-log)
 	
 ## :book: Day 17 - Design library cell using Magic Layout and ngspice characterization
 
@@ -7667,7 +7671,7 @@ Path
 
 ### :mag_right: Review RTL -> GDS
 
-**From Repo DAY 15** : https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#mag_right-sky130_d1_sk2---soc-design-and-openlane
+**From Repo DAY 15** : [Day 15 OpenLANE notes](#mag_right-sky130_d1_sk2---soc-design-and-openlane)
 
 :black_nib: **RTL to GDS flow**
 	
@@ -7772,7 +7776,7 @@ RVMYTH processor -> digital block<br>
 PLL -> analog block<br>
 DAC -> analog block (for digital to analog conversion)<br>	
 	
-For more information, visit here : https://github.com/azrulhakimwahab/sd-training/edit/main/Readme.md#mag_right-ip-cores
+For more information, visit here : [IP cores](#mag_right-ip-cores)
 	
 </p>
 </details>	
